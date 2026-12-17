@@ -28,10 +28,10 @@ Uma única vez, cadastre dois segredos no repositório, em
 | `ANDROID_KEYSTORE_BASE64` | o conteúdo do arquivo `.jks` em base64 (comando abaixo) |
 | `ANDROID_KEY_PASSWORD` | a senha que está em `android/key.properties` (`storePassword`) |
 
-Para gerar o base64 no Windows (PowerShell, na pasta do projeto):
+Para gerar o base64 no Windows (PowerShell; troque o caminho se o projeto estiver em outra pasta):
 
 ```powershell
-[Convert]::ToBase64String([IO.File]::ReadAllBytes("android\app\santo-terco-upload.jks")) | Set-Clipboard
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\projetos\santo_terco\android\app\santo-terco-upload.jks")) | Set-Clipboard
 ```
 
 O texto fica copiado; cole no valor do segredo `ANDROID_KEYSTORE_BASE64`.
