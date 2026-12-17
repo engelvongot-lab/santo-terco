@@ -1,4 +1,9 @@
-import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
+import 'package:flutter/foundation.dart'
+    show
+        LicenseEntryWithLineBreaks,
+        LicenseRegistry,
+        defaultTargetPlatform,
+        kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,6 +14,10 @@ import 'presentation/screens/home_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    final ofl = await rootBundle.loadString('assets/fonts/OFL.txt');
+    yield LicenseEntryWithLineBreaks(['Noto Sans'], ofl);
+  });
   final store = await SettingsStore.load();
   runApp(SantoTercoApp(controller: RosaryController(store)));
 }
@@ -25,6 +34,21 @@ class SantoTercoApp extends StatefulWidget {
 class _SantoTercoAppState extends State<SantoTercoApp>
     with WidgetsBindingObserver {
   static const _seed = Color(0xFF1F4E79);
+
+  static ThemeData _theme(Brightness brightness) {
+    final base = ThemeData(
+      useMaterial3: true,
+      fontFamily: 'NotoSans',
+      fontFamilyFallback: const ['NotoSansSymbols'],
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: _seed,
+        brightness: brightness,
+      ),
+    );
+    return brightness == Brightness.light
+        ? base.copyWith(scaffoldBackgroundColor: const Color(0xFFFAF8F4))
+        : base;
+  }
 
   @override
   void initState() {
@@ -61,21 +85,8 @@ class _SantoTercoAppState extends State<SantoTercoApp>
         title: AppInfo.appName,
         debugShowCheckedModeBanner: false,
         themeMode: widget.controller.themeMode,
-        theme: ThemeData(
-          useMaterial3: true,
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: _seed,
-            brightness: Brightness.light,
-          ),
-          scaffoldBackgroundColor: const Color(0xFFFAF8F4),
-        ),
-        darkTheme: ThemeData(
-          useMaterial3: true,
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: _seed,
-            brightness: Brightness.dark,
-          ),
-        ),
+        theme: _theme(Brightness.light),
+        darkTheme: _theme(Brightness.dark),
         home: HomeScreen(controller: widget.controller),
       ),
     );

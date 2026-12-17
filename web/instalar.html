@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instalar o Santo Terço</title>
+  <meta name="description" content="Como instalar o Santo Terço no iPhone, Android e Windows. Gratuito e sem lojas.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <style>
+    :root { --azul: #1F4E79; --fundo: #FAF8F4; --texto: #1d1d1f; --suave: #5f6368; --cartao: #fff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --azul: #A9C7EA; --fundo: #111418; --texto: #e8eaed; --suave: #9aa0a6; --cartao: #1b1f24; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fundo); color: var(--texto);
+      font: 17px/1.55 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 640px; margin: 0 auto; padding: 32px 20px 48px; }
+    header { text-align: center; margin-bottom: 28px; }
+    header img { width: 96px; height: 96px; border-radius: 22px; }
+    h1 { color: var(--azul); letter-spacing: .04em; margin: 12px 0 4px; font-size: 30px; }
+    header p { color: var(--suave); margin: 0; }
+    section { background: var(--cartao); border-radius: 16px; padding: 20px 22px; margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    h2 { margin: 0 0 10px; font-size: 21px; }
+    ol { padding-left: 22px; margin: 8px 0 0; }
+    li { margin-bottom: 6px; }
+    a.botao { display: block; text-align: center; background: var(--azul); color: var(--fundo);
+      text-decoration: none; font-weight: 600; padding: 13px; border-radius: 12px; margin-top: 12px; }
+    a.secundario { display: block; text-align: center; margin-top: 10px; color: var(--azul); }
+    .nota { color: var(--suave); font-size: 15px; margin-top: 10px; }
+    footer { text-align: center; color: var(--suave); font-size: 14px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icons/Icon-192.png" alt="">
+    <h1>SANTO TERÇO</h1>
+    <p>Guia gratuito para rezar o Terço em português e latim. Funciona sem internet.</p>
+  </header>
+
+  <section id="iphone">
+    <h2>iPhone e iPad</h2>
+    <ol>
+      <li>Abra este site no <strong>Safari</strong>.</li>
+      <li>Toque em <strong>Compartilhar</strong> (o quadrado com a seta para cima).</li>
+      <li>Escolha <strong>Adicionar à Tela de Início</strong> e toque em <strong>Adicionar</strong>.</li>
+      <li>Abra o Santo Terço pelo novo ícone na Tela de Início.</li>
+    </ol>
+    <p class="nota">Instalado assim, ele funciona sem internet e guarda o seu progresso.</p>
+    <a class="botao" href="./">Abrir o Santo Terço</a>
+  </section>
+
+  <section id="android">
+    <h2>Android</h2>
+    <ol>
+      <li>Toque no botão abaixo para baixar o arquivo <strong>santo-terco.apk</strong>.</li>
+      <li>Abra o arquivo baixado. Se o Android pedir, permita "instalar apps desta fonte".</li>
+      <li>Toque em <strong>Instalar</strong>.</li>
+    </ol>
+    <a class="botao" href="https://github.com/__REPO__/releases/latest/download/santo-terco.apk">Baixar para Android</a>
+    <p class="nota">Para atualizar, baixe e instale de novo: seus dados são mantidos.</p>
+  </section>
+
+  <section id="windows">
+    <h2>Windows</h2>
+    <ol>
+      <li>Baixe o instalador e abra o arquivo.</li>
+      <li>Se aparecer "O Windows protegeu o computador", clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>. O aviso aparece porque o app não é vendido em loja.</li>
+    </ol>
+    <a class="botao" href="https://github.com/__REPO__/releases/latest/download/santo-terco-instalador.exe">Baixar para Windows</a>
+    <a class="secundario" href="https://github.com/__REPO__/releases/latest/download/santo-terco-windows.zip">ou a versão portátil (.zip, sem instalar)</a>
+  </section>
+
+  <footer>
+    Gratuito, sem anúncios e sem coleta de dados.<br>
+    <a href="https://github.com/__REPO__" style="color: inherit">Código-fonte</a>
+  </footer>
+</main>
+</body>
+</html>

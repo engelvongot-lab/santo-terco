@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
+
+import '../../platform/standalone.dart';
 
 import '../../data/reminder_service.dart';
 import '../widgets/app_info_dialogs.dart';
@@ -544,6 +547,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           showThemeDialog(context, controller);
                         case 'lembrete':
                           showReminderDialog(context, controller);
+                        case 'baixar':
+                          openInstallPage();
                         case 'objetivo':
                           showObjectiveDialog(context);
                         case 'sobre':
@@ -581,6 +586,14 @@ class _HomeScreenState extends State<HomeScreen> {
                             subtitle: controller.reminderTime == null
                                 ? null
                                 : Text('Às ${controller.reminderTime}'),
+                          ),
+                        ),
+                      if (kIsWeb)
+                        const PopupMenuItem<String>(
+                          value: 'baixar',
+                          child: ListTile(
+                            leading: Icon(Icons.download_outlined),
+                            title: Text('Instalar / baixar o app'),
                           ),
                         ),
                       const PopupMenuDivider(),
