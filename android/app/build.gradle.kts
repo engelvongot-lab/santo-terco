@@ -18,7 +18,8 @@ if (hasReleaseKey) {
 
 android {
     namespace = "br.komess.santoterco"
-    compileSdk = flutter.compileSdkVersion
+    // O plugin de notificações (lembrete diário) exige compilar com a API 37.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
