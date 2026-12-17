@@ -33,26 +33,56 @@ class PrayerRepository {
         number: 1,
         titlePt: 'A Anunciação do Anjo a Maria',
         titleLa: 'Annuntiatio Beatae Mariae Virginis',
+        citation: 'Lc 1,26-38',
+        meditationPt:
+            'O Anjo Gabriel anuncia a Maria que ela será a Mãe do Salvador. '
+            'Maria acolhe com fé a vontade de Deus e responde: '
+            '"Faça-se em mim segundo a vossa palavra."',
+        fruitPt: 'Humildade',
       ),
       MysteryItem(
         number: 2,
         titlePt: 'A Visitação de Maria a Santa Isabel',
         titleLa: 'Visitatio Beatae Mariae Virginis',
+        citation: 'Lc 1,39-56',
+        meditationPt:
+            'Maria vai às pressas servir sua prima Isabel. Ao ouvir sua '
+            'saudação, o menino João salta de alegria, e Isabel exclama: '
+            '"Bendita és tu entre as mulheres!"',
+        fruitPt: 'Caridade para com o próximo',
       ),
       MysteryItem(
         number: 3,
         titlePt: 'O Nascimento de Jesus em Belém',
         titleLa: 'Nativitas Domini Nostri Iesu Christi',
+        citation: 'Lc 2,1-20',
+        meditationPt:
+            'O Filho de Deus nasce pobre, numa gruta, e é deitado numa '
+            'manjedoura. Os anjos anunciam a boa-nova aos pastores, que vêm '
+            'adorá-lo.',
+        fruitPt: 'Desapego e amor à pobreza',
       ),
       MysteryItem(
         number: 4,
         titlePt: 'A Apresentação do Menino Jesus no Templo',
         titleLa: 'Praesentatio Iesu in Templo',
+        citation: 'Lc 2,22-40',
+        meditationPt:
+            'Maria e José, obedientes à Lei, apresentam Jesus no Templo. '
+            'O velho Simeão o toma nos braços e reconhece nele a luz que '
+            'ilumina as nações.',
+        fruitPt: 'Obediência e pureza',
       ),
       MysteryItem(
         number: 5,
         titlePt: 'A Perda e o Encontro de Jesus no Templo',
         titleLa: 'Inventio Iesu in Templo',
+        citation: 'Lc 2,41-52',
+        meditationPt:
+            'Depois de três dias de procura, Maria e José encontram Jesus '
+            'no Templo, entre os doutores. Ele lhes diz: "Não sabíeis que '
+            'devo estar na casa de meu Pai?"',
+        fruitPt: 'Buscar Jesus em todas as coisas',
       ),
     ],
     MysteryGroup.sorrowful: [
@@ -60,26 +90,54 @@ class PrayerRepository {
         number: 1,
         titlePt: 'A Agonia de Jesus no Horto das Oliveiras',
         titleLa: 'Agonia Iesu in Horto Gethsemani',
+        citation: 'Mt 26,36-46',
+        meditationPt:
+            'No Getsêmani, Jesus sofre profunda angústia e chega a suar '
+            'sangue. Mesmo assim reza ao Pai: "Não se faça a minha vontade, '
+            'mas a tua."',
+        fruitPt: 'Arrependimento dos pecados',
       ),
       MysteryItem(
         number: 2,
         titlePt: 'A Flagelação de Jesus',
         titleLa: 'Flagellatio Iesu',
+        citation: 'Jo 19,1',
+        meditationPt:
+            'Por ordem de Pilatos, Jesus é amarrado e açoitado. Ele suporta '
+            'em silêncio as chagas que nos curam.',
+        fruitPt: 'Mortificação dos sentidos',
       ),
       MysteryItem(
         number: 3,
         titlePt: 'A Coroação de Espinhos',
         titleLa: 'Coronatio Spinis',
+        citation: 'Mt 27,27-31',
+        meditationPt:
+            'Os soldados vestem Jesus com um manto, colocam-lhe uma coroa '
+            'de espinhos e zombam dele como "rei". O Rei do universo aceita '
+            'a humilhação por amor a nós.',
+        fruitPt: 'Combate ao orgulho',
       ),
       MysteryItem(
         number: 4,
         titlePt: 'Jesus carrega a Cruz até o Calvário',
         titleLa: 'Baiulatio Crucis',
+        citation: 'Jo 19,17; Lc 23,26-32',
+        meditationPt:
+            'Jesus carrega a cruz pesada pelas ruas de Jerusalém. Simão de '
+            'Cirene o ajuda, e as mulheres choram por ele no caminho.',
+        fruitPt: 'Paciência nas provações',
       ),
       MysteryItem(
         number: 5,
         titlePt: 'A Crucificação e Morte de Jesus',
         titleLa: 'Crucifixio et Mors Iesu',
+        citation: 'Lc 23,33-46; Jo 19,25-30',
+        meditationPt:
+            'Pregado na cruz, Jesus perdoa seus algozes, entrega-nos Maria '
+            'como Mãe e morre dizendo: "Pai, em tuas mãos entrego o meu '
+            'espírito."',
+        fruitPt: 'Perseverança e amor a Deus',
       ),
     ],
     MysteryGroup.glorious: [
@@ -87,26 +145,52 @@ class PrayerRepository {
         number: 1,
         titlePt: 'A Ressurreição de Jesus',
         titleLa: 'Resurrectio Domini',
+        citation: 'Mt 28,1-10',
+        meditationPt:
+            'No terceiro dia, as mulheres encontram o túmulo vazio. O anjo '
+            'anuncia: "Ele não está aqui, ressuscitou!" A morte foi vencida.',
+        fruitPt: 'Fé',
       ),
       MysteryItem(
         number: 2,
         titlePt: 'A Ascensão de Jesus ao Céu',
         titleLa: 'Ascensio Domini in Caelum',
+        citation: 'At 1,6-11',
+        meditationPt:
+            'Quarenta dias depois da Páscoa, Jesus sobe ao céu diante dos '
+            'apóstolos e promete enviar o Espírito Santo.',
+        fruitPt: 'Esperança e desejo do céu',
       ),
       MysteryItem(
         number: 3,
         titlePt: 'A Vinda do Espírito Santo em Pentecostes',
         titleLa: 'Descensus Spiritus Sancti',
+        citation: 'At 2,1-13',
+        meditationPt:
+            'Reunidos em oração com Maria, os apóstolos recebem o Espírito '
+            'Santo em forma de línguas de fogo e começam a anunciar Jesus '
+            'sem medo.',
+        fruitPt: 'Dons do Espírito Santo',
       ),
       MysteryItem(
         number: 4,
         titlePt: 'A Assunção de Nossa Senhora ao Céu',
         titleLa: 'Assumptio Beatae Mariae Virginis',
+        citation: 'Lc 1,48-49',
+        meditationPt:
+            'Terminada sua vida terrena, Maria é elevada em corpo e alma à '
+            'glória do céu. Ela nos precede onde esperamos chegar.',
+        fruitPt: 'A graça de uma boa morte',
       ),
       MysteryItem(
         number: 5,
         titlePt: 'A Coroação de Nossa Senhora como Rainha do Céu e da Terra',
         titleLa: 'Coronatio Beatae Mariae Virginis',
+        citation: 'Ap 12,1',
+        meditationPt:
+            'Maria é coroada Rainha do céu e da terra. Como Mãe e Rainha, '
+            'ela intercede por todos os seus filhos.',
+        fruitPt: 'Confiança e devoção a Maria',
       ),
     ],
     MysteryGroup.luminous: [
@@ -114,26 +198,52 @@ class PrayerRepository {
         number: 1,
         titlePt: 'O Batismo de Jesus no Rio Jordão',
         titleLa: 'Baptisma Iesu in Iordane',
+        citation: 'Mt 3,13-17',
+        meditationPt:
+            'Jesus é batizado por João. Os céus se abrem, o Espírito desce '
+            'como pomba e o Pai declara: "Este é o meu Filho amado."',
+        fruitPt: 'Fidelidade ao próprio Batismo',
       ),
       MysteryItem(
         number: 2,
         titlePt: 'A Autorrevelação de Jesus nas Bodas de Caná',
         titleLa: 'Autorevelatio Iesu in Nuptiis Canensibus',
+        citation: 'Jo 2,1-12',
+        meditationPt:
+            'A pedido de Maria, Jesus transforma água em vinho. Ela nos '
+            'ensina: "Fazei tudo o que ele vos disser."',
+        fruitPt: 'Ir a Jesus por meio de Maria',
       ),
       MysteryItem(
         number: 3,
         titlePt: 'O Anúncio do Reino de Deus e o Convite à Conversão',
         titleLa: 'Proclamatio Regni Dei',
+        citation: 'Mc 1,14-15',
+        meditationPt:
+            'Jesus percorre a Galileia anunciando: "O Reino de Deus está '
+            'próximo. Convertei-vos e crede no Evangelho."',
+        fruitPt: 'Conversão do coração',
       ),
       MysteryItem(
         number: 4,
         titlePt: 'A Transfiguração de Jesus no Monte Tabor',
         titleLa: 'Transfiguratio Domini',
+        citation: 'Mt 17,1-8',
+        meditationPt:
+            'Diante de Pedro, Tiago e João, o rosto de Jesus brilha como o '
+            'sol. O Pai diz: "Este é o meu Filho amado; ouvi-o."',
+        fruitPt: 'Desejo de santidade',
       ),
       MysteryItem(
         number: 5,
         titlePt: 'A Instituição da Eucaristia',
         titleLa: 'Institutio Eucharistiae',
+        citation: 'Lc 22,14-20',
+        meditationPt:
+            'Na Última Ceia, Jesus toma o pão e o vinho e diz: "Isto é o '
+            'meu corpo... Isto é o meu sangue." Ele permanece conosco na '
+            'Eucaristia.',
+        fruitPt: 'Amor à Eucaristia',
       ),
     ],
   };
@@ -145,7 +255,7 @@ class PrayerRepository {
       PrayerLanguage.ptBr: PrayerSection(
         title: 'Sinal da Cruz',
         body: 'Pelo sinal (✝) da Santa Cruz, \n'
-        'livrai-nos, Deus (✝) Nosso Senhor. \n'
+        'livrai-nos, Deus (✝) Nosso Senhor, \n'
         'dos nossos (✝) inimigos. \n'
         'Em nome do Pai, \n'
         'e do Filho, \n'
@@ -168,14 +278,21 @@ class PrayerRepository {
       PrayerLanguage.ptBr: PrayerSection(
         title: 'Oferecimento do Terço',
         body: 'Divino Jesus, eu Vos ofereço este terço que vou rezar, meditando nos mistérios da minha redenção. Concedei-me, pela intercessão da Virgem Maria, Mãe de Deus e nossa Mãe, as virtudes que nos são necessárias para bem rezá-lo e a graça de ganhar as indulgências anexas a esta devoção. \n'
-        'Ofereço particularmente. em desagravo dos pecados cometidos contra o Santíssimo Coração de Jesus e o Imaculado Coração de Maria, pela paz do mundo, pela conversão dos pecadores, pelas almas do Purgatório, pelas intenções do Santo Padre, pelo aumento e santificação do Clero, pelo nosso vigário, pela santificação das familias, pelas missões, pelos doentes, pelos agonizantes, por todos aqueles que pediram nossas orações, pelo nosso país e por todos as nossas intenções particulares.',
+        'Ofereço-o particularmente em desagravo dos pecados cometidos contra o Santíssimo Coração de Jesus e o Imaculado Coração de Maria, pela paz do mundo, pela conversão dos pecadores, pelas almas do Purgatório, pelas intenções do Santo Padre, pelo aumento e santificação do Clero, pelo nosso vigário, pela santificação das famílias, pelas missões, pelos doentes, pelos agonizantes, por todos aqueles que pediram nossas orações, pelo nosso país e por todas as nossas intenções particulares.',
 
       ),
       PrayerLanguage.la: PrayerSection(
-        title: 'Oblatio Rosarii',
-        notePt: 'Oferecimento do Terço',
-        body: 'Dómine, lábia mea apéries. Et os meum annuntiabit laudem tuam. Deum, in audiuntórium meum inténde. Dómine, ad adiuvandum me festina. \n'
-        'Glória Patri, et Fílio, et Spíritui Sancto. Sicut erat in pricípio, et nunc et in semper, et in saecula saeculorum. Amen.',
+        title: 'Versus Initiales',
+        notePt:
+            'Abertura tradicional do terço rezado em latim '
+            '(não há versão latina oficial do Oferecimento)',
+        body: 'Dómine, lábia mea apéries. \n'
+        'Et os meum annuntiábit laudem tuam. \n'
+        'Deus, in adiutórium meum inténde. \n'
+        'Dómine, ad adiuvándum me festína. \n'
+        'Glória Patri, et Fílio, et Spirítui Sancto. \n'
+        'Sicut erat in princípio, et nunc et semper, \n'
+        'et in sǽcula sæculórum. Amen.',
       ),
     },
     'creed': {
@@ -273,8 +390,8 @@ class PrayerRepository {
         title: 'Prima Intentio — Pro Fide',
         notePt: '1ª Intenção — Pela Fé',
         body:
-            'O Anjo do Senhor anunciou a Maria, \n'
-            'e Ela concebeu do Espírito Santo.',
+            'Ángelus Dómini nuntiávit Maríæ, \n'
+            'et concépit de Spíritu Sancto.',
       ),
     },
     'intro_hail_mary_2': {
@@ -282,14 +399,14 @@ class PrayerRepository {
         title: '2ª Intenção — Pela Esperança',
         body:
             'Eis aqui a serva do Senhor! \n'
-            'faça-se em mim, segundo a Vossa Palavra.',
+            'Faça-se em mim segundo a Vossa Palavra.',
       ),
       PrayerLanguage.la: PrayerSection(
         title: 'Secunda Intentio — Pro Spe',
         notePt: '2ª Intenção — Pela Esperança',
         body:
-            'Eis aqui a serva do Senhor! \n'
-            'faça-se em mim, segundo a Vossa Palavra.',
+            'Ecce ancílla Dómini, \n'
+            'fiat mihi secúndum verbum tuum.',
       ),
     },
     'intro_hail_mary_3': {
@@ -303,15 +420,15 @@ class PrayerRepository {
         title: 'Tertia Intentio — Pro Caritate',
         notePt: '3ª Intenção — Pela Caridade',
         body:
-            'E o Verbo se fez carne, \n'
-            'e habitou entre nós!',
+            'Et Verbum caro factum est, \n'
+            'et habitávit in nobis.',
       ),
     },
     'hail_mary': {
       PrayerLanguage.ptBr: PrayerSection(
         title: 'Ave-Maria',
         body: 'Ave Maria, cheia de graça! \n'
-        'O Senhor é convosco. \n'
+        'O Senhor é convosco; \n'
         'bendita sois vós entre as mulheres \n'
         'e bendito é o fruto do vosso ventre, Jesus. \n'
         'Santa Maria, Mãe de Deus, \n'
@@ -323,8 +440,8 @@ class PrayerRepository {
         notePt: 'Ave-Maria',
         body: 'Ave Maria, gratia plena, \n'
         'Dominus tecum. \n'
-        'Bendicta tu in mulieribus \n'
-        'Et benedictus ventris tui, Iesus. \n'
+        'benedícta tu in muliéribus, \n'
+        'et benedíctus fructus ventris tui, Iesus. \n'
         'Sancta Maria, Mater Dei, \n'
         'Ora pro nobis, peccatoribus, \n'
         'Nunc et in hora mortis nostræ. Amen.',
@@ -374,14 +491,14 @@ class PrayerRepository {
     'thanksgiving': {
       PrayerLanguage.ptBr: PrayerSection(
         title: 'Agradecimento',
-        body: '"Infinitas graças vos damos, \n'
+        body: 'Infinitas graças vos damos, \n'
         'Soberana Rainha, \n'
         'pelos benefícios que todos os dias \n'
         'recebemos de vossas mãos liberais. \n'
         'Dignai-vos, agora e para sempre, \n'
         'tomar-nos debaixo de vosso poderoso amparo e, \n'
         'para mais vos agradecer, \n'
-        'vos saudamos com uma Salve Rainha."',
+        'vos saudamos com uma Salve Rainha.',
       ),
       PrayerLanguage.la: PrayerSection(
         title: 'Gratiarum Actio',
@@ -466,7 +583,10 @@ class PrayerRepository {
         'Santa Virgem das virgens, \n'
         'rogai por nós. \n'
         'Mãe de Jesus Cristo, rogai por nós. \n'
+        'Mãe da Igreja, rogai por nós. \n'
+        'Mãe de misericórdia, rogai por nós. \n'
         'Mãe da divina graça, rogai por nós. \n'
+        'Mãe da esperança, rogai por nós. \n'
         'Mãe puríssima, rogai por nós. \n'
         'Mãe castíssima, rogai por nós. \n'
         'Mãe imaculada, rogai por nós. \n'
@@ -476,7 +596,6 @@ class PrayerRepository {
         'Mãe do bom conselho, rogai por nós. \n'
         'Mãe do Criador, rogai por nós. \n'
         'Mãe do Salvador, rogai por nós. \n'
-        'Mãe da Igreja, rogai por nós. \n'
         'Virgem prudentíssima, rogai por nós. \n'
         'Virgem venerável, rogai por nós. \n'
         'Virgem louvável, rogai por nós. \n'
@@ -498,6 +617,7 @@ class PrayerRepository {
         'Estrela da manhã, rogai por nós. \n'
         'Saúde dos enfermos, rogai por nós. \n'
         'Refúgio dos pecadores, rogai por nós. \n'
+        'Conforto dos migrantes, rogai por nós. \n'
         'Consoladora dos aflitos, rogai por nós. \n'
         'Auxílio dos cristãos, rogai por nós. \n'
         'Rainha dos anjos, rogai por nós. \n'
@@ -580,7 +700,7 @@ class PrayerRepository {
         'Turris davídica. Ora pro nobis. \n'
         'Turris ebúrnea. Ora pro nobis. \n'
         'Domus áurea. Ora pro nobis. \n'
-        'Féderis arca. Ora pro nobis. \n'
+        'Fóederis arca. Ora pro nobis. \n'
         'Iánua caeli. Ora pro nobis. \n'
         'Stella matutina. Ora pro nobis. \n'
         'Salus infirmórum. Ora pro nobis. \n'

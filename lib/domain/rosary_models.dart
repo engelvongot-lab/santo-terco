@@ -1,4 +1,6 @@
-enum PrayerLanguage { ptBr, la }
+/// Idioma em que as orações são exibidas.
+/// [both] mostra o latim com a tradução em português logo abaixo (ou ao lado).
+enum PrayerLanguage { ptBr, la, both }
 
 enum BeadType {
   crucifix,
@@ -59,10 +61,22 @@ class MysteryItem {
   final String titlePt;
   final String titleLa;
 
+  /// Passagem bíblica onde o mistério é narrado.
+  final String citation;
+
+  /// Breve meditação para ajudar a contemplar o mistério.
+  final String meditationPt;
+
+  /// Virtude tradicionalmente pedida neste mistério ("fruto do mistério").
+  final String fruitPt;
+
   const MysteryItem({
     required this.number,
     required this.titlePt,
     required this.titleLa,
+    required this.citation,
+    required this.meditationPt,
+    required this.fruitPt,
   });
 
   String titleFor(PrayerLanguage lang) =>
