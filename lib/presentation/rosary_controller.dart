@@ -19,6 +19,9 @@ class RosaryController extends ChangeNotifier {
   ThemeMode themeMode = ThemeMode.system;
   String intentions = '';
 
+  /// Horário do lembrete diário ("HH:MM"), ou null se desligado.
+  String? reminderTime;
+
   int? activeBeadIndex; // null = terço em tamanho original
   final Set<int> completedBeads = {}; // contas confirmadas com "Ok"
 
@@ -38,6 +41,7 @@ class RosaryController extends ChangeNotifier {
     themeMode =
         ThemeMode.values.asNameMap()[_store.themeMode] ?? ThemeMode.system;
     intentions = _store.intentions;
+    reminderTime = _store.reminderTime;
 
     final saved = _store.completedBeads
         .where((i) => i >= 0 && i < nodes.length)
@@ -130,6 +134,12 @@ class RosaryController extends ChangeNotifier {
   void setIntentions(String value) {
     intentions = value.trim();
     _store.intentions = intentions;
+    notifyListeners();
+  }
+
+  void setReminderTime(String? value) {
+    reminderTime = value;
+    _store.reminderTime = value;
     notifyListeners();
   }
 

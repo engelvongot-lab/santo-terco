@@ -11,6 +11,7 @@ class SettingsStore {
   static const _kIntentions = 'intentions';
   static const _kOnboardingSeen = 'onboarding_seen';
   static const _kInstallHintDismissed = 'install_hint_dismissed';
+  static const _kReminder = 'reminder_time'; // "HH:MM" ou ausente
 
   final SharedPreferences _prefs;
 
@@ -57,6 +58,9 @@ class SettingsStore {
       _prefs.getBool(_kInstallHintDismissed) ?? false;
   set installHintDismissed(bool value) =>
       _prefs.setBool(_kInstallHintDismissed, value);
+
+  String? get reminderTime => _prefs.getString(_kReminder);
+  set reminderTime(String? value) => _setString(_kReminder, value);
 
   void _setString(String key, String? value) {
     if (value == null || value.isEmpty) {

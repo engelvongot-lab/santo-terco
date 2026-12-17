@@ -1,4 +1,4 @@
-package com.example.santo_terco
+package br.komess.santoterco
 
 import io.flutter.embedding.android.FlutterActivity
 

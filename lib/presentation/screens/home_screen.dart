@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/reminder_service.dart';
 import '../widgets/app_info_dialogs.dart';
 import '../widgets/install_hint.dart';
 import '../../data/prayer_repository.dart';
@@ -541,40 +542,53 @@ class _HomeScreenState extends State<HomeScreen> {
                           showIntentionsDialog(context, controller);
                         case 'aparencia':
                           showThemeDialog(context, controller);
+                        case 'lembrete':
+                          showReminderDialog(context, controller);
                         case 'objetivo':
                           showObjectiveDialog(context);
                         case 'sobre':
                           showAboutAppDialog(context);
                       }
                     },
-                    itemBuilder: (context) => const [
-                      PopupMenuItem<String>(
+                    itemBuilder: (context) => [
+                      const PopupMenuItem<String>(
                         value: 'como',
                         child: ListTile(
                           leading: Icon(Icons.help_outline),
                           title: Text('Como rezar'),
                         ),
                       ),
-                      PopupMenuItem<String>(
+                      const PopupMenuItem<String>(
                         value: 'intencoes',
                         child: ListTile(
                           leading: Icon(Icons.edit_note),
                           title: Text('Minhas intenções'),
                         ),
                       ),
-                      PopupMenuItem<String>(
+                      const PopupMenuItem<String>(
                         value: 'aparencia',
                         child: ListTile(
                           leading: Icon(Icons.dark_mode_outlined),
                           title: Text('Aparência'),
                         ),
                       ),
-                      PopupMenuDivider(),
-                      PopupMenuItem<String>(
+                      if (ReminderService.isSupported)
+                        PopupMenuItem<String>(
+                          value: 'lembrete',
+                          child: ListTile(
+                            leading: const Icon(Icons.notifications_outlined),
+                            title: const Text('Lembrete diário'),
+                            subtitle: controller.reminderTime == null
+                                ? null
+                                : Text('Às ${controller.reminderTime}'),
+                          ),
+                        ),
+                      const PopupMenuDivider(),
+                      const PopupMenuItem<String>(
                         value: 'objetivo',
                         child: Text('Objetivo'),
                       ),
-                      PopupMenuItem<String>(
+                      const PopupMenuItem<String>(
                         value: 'sobre',
                         child: Text('Sobre'),
                       ),

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app_info.dart';
+import '../../data/reminder_service.dart';
 import '../rosary_controller.dart';
 
 Future<void> showObjectiveDialog(BuildContext context) {
@@ -248,4 +249,80 @@ class _InfoRow extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Liga, muda ou desliga o lembrete diário (só Android).
+Future<void> showReminderDialog(
+  BuildContext context,
+  RosaryController controller,
+) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final current = controller.reminderTime;
+  final action = await showDialog<String>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: const Text('Lembrete diário'),
+      content: Text(
+        current == null
+            ? 'Receba uma notificação todos os dias, no horário que escolher, '
+                  'para lembrar de rezar o terço.'
+            : 'O lembrete está ligado para as $current.',
+        style: const TextStyle(height: 1.4),
+      ),
+      actions: [
+        if (current != null)
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop('off'),
+            child: const Text('Desligar'),
+          ),
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(),
+          child: const Text('Cancelar'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(dialogContext).pop('pick'),
+          child: Text(current == null ? 'Escolher horário' : 'Mudar horário'),
+        ),
+      ],
+    ),
+  );
+
+  if (action == 'off') {
+    await ReminderService.cancel();
+    controller.setReminderTime(null);
+    messenger.showSnackBar(
+      const SnackBar(content: Text('Lembrete desligado.')),
+    );
+    return;
+  }
+  if (action != 'pick' || !context.mounted) return;
+
+  final parts = (current ?? '20:00').split(':');
+  final picked = await showTimePicker(
+    context: context,
+    helpText: 'Horário do lembrete',
+    initialTime: TimeOfDay(
+      hour: int.tryParse(parts[0]) ?? 20,
+      minute: int.tryParse(parts[1]) ?? 0,
+    ),
+  );
+  if (picked == null) return;
+
+  final ok = await ReminderService.scheduleDaily(picked.hour, picked.minute);
+  if (!ok) {
+    messenger.showSnackBar(
+      const SnackBar(
+        content: Text(
+          'Sem permissão para notificações. Libere nas configurações do aparelho.',
+        ),
+      ),
+    );
+    return;
+  }
+  final label =
+      '${picked.hour.toString().padLeft(2, '0')}:${picked.minute.toString().padLeft(2, '0')}';
+  controller.setReminderTime(label);
+  messenger.showSnackBar(
+    SnackBar(content: Text('Lembrete diário ligado para as $label.')),
+  );
 }
