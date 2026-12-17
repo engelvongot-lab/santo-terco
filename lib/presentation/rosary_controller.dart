@@ -1,31 +1,80 @@
 import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart' show ThemeMode;
+
+import '../data/settings_store.dart';
 import '../domain/rosary_models.dart';
 
 class RosaryController extends ChangeNotifier {
+  static const double defaultFontSize = 20.0;
+  static const double minFontSize = 14.0;
+  static const double maxFontSize = 34.0;
+
+  final SettingsStore _store;
   final List<RosaryNode> nodes = RosaryBuilder.buildNodes();
-  final MysteryGroup todayGroup = MysteryGroup.forDate(DateTime.now());
+  final MysteryGroup todayGroup;
 
   late MysteryGroup selectedGroup;
   PrayerLanguage language = PrayerLanguage.ptBr;
+  double fontSize = defaultFontSize;
+  ThemeMode themeMode = ThemeMode.system;
+  String intentions = '';
 
-  int? activeBeadIndex;                 // null = terço em tamanho original
-  final Set<int> completedBeads = {};   // contas confirmadas com "Ok"
-  int? suggestedNextIndex = 0;          // começa indicando o Crucifixo
+  int? activeBeadIndex; // null = terço em tamanho original
+  final Set<int> completedBeads = {}; // contas confirmadas com "Ok"
 
-  RosaryController() {
+  RosaryController(this._store, {DateTime? now})
+    : todayGroup = MysteryGroup.forDate(now ?? DateTime.now()) {
     selectedGroup = todayGroup;
+    _restore();
+  }
+
+  void _restore() {
+    language =
+        PrayerLanguage.values.asNameMap()[_store.language] ??
+        PrayerLanguage.ptBr;
+    fontSize = (_store.fontSize ?? defaultFontSize)
+        .clamp(minFontSize, maxFontSize)
+        .toDouble();
+    themeMode =
+        ThemeMode.values.asNameMap()[_store.themeMode] ?? ThemeMode.system;
+    intentions = _store.intentions;
+
+    final saved = _store.completedBeads
+        .where((i) => i >= 0 && i < nodes.length)
+        .toSet();
+    completedBeads.addAll(saved);
+
+    // Um terço em andamento continua com os mistérios em que foi começado;
+    // um terço novo começa com os mistérios do dia.
+    if (saved.isNotEmpty) {
+      selectedGroup =
+          MysteryGroup.values.asNameMap()[_store.mysteryGroup] ?? todayGroup;
+    }
   }
 
   bool get isReading => activeBeadIndex != null;
+  bool get hasProgress => completedBeads.isNotEmpty;
+  bool get isFinished => completedBeads.length == nodes.length;
 
   RosaryNode? get activeNode =>
       activeBeadIndex != null ? nodes[activeBeadIndex!] : null;
 
-  bool canSelectBead(int index) {
-    if (completedBeads.contains(index)) return false;
-    if (index > 0 && !completedBeads.contains(index - 1)) return false;
-    return true;
+  /// Próxima conta a rezar (a primeira ainda não concluída).
+  int? get suggestedNextIndex {
+    for (int i = 0; i < nodes.length; i++) {
+      if (!completedBeads.contains(i)) return i;
+    }
+    return null;
   }
+
+  /// Contas já rezadas podem ser abertas de novo para releitura;
+  /// das não rezadas, só a próxima da sequência.
+  bool canSelectBead(int index) {
+    if (index < 0 || index >= nodes.length) return false;
+    return completedBeads.contains(index) || index == suggestedNextIndex;
+  }
+
+  bool isReviewing(int index) => completedBeads.contains(index);
 
   void selectBead(int index) {
     if (!canSelectBead(index)) return;
@@ -35,10 +84,9 @@ class RosaryController extends ChangeNotifier {
 
   void confirmPrayer() {
     if (activeBeadIndex == null) return;
-    final int finished = activeBeadIndex!;
-    completedBeads.add(finished);
+    completedBeads.add(activeBeadIndex!);
     activeBeadIndex = null; // devolve o terço ao tamanho original
-    suggestedNextIndex = finished < nodes.length - 1 ? finished + 1 : null;
+    _saveProgress();
     notifyListeners();
   }
 
@@ -50,19 +98,60 @@ class RosaryController extends ChangeNotifier {
   void setLanguage(PrayerLanguage newLanguage) {
     if (language == newLanguage) return;
     language = newLanguage;
+    _store.language = newLanguage.name;
     notifyListeners();
   }
 
   void setMysteryGroup(MysteryGroup group) {
     if (selectedGroup == group) return;
     selectedGroup = group;
+    _saveProgress();
+    notifyListeners();
+  }
+
+  void setFontSize(double value) {
+    final clamped = value.clamp(minFontSize, maxFontSize).toDouble();
+    if (clamped == fontSize) return;
+    fontSize = clamped;
+    _store.fontSize = clamped;
+    notifyListeners();
+  }
+
+  void increaseFont() => setFontSize(fontSize + 2);
+  void decreaseFont() => setFontSize(fontSize - 2);
+
+  void setThemeMode(ThemeMode mode) {
+    if (themeMode == mode) return;
+    themeMode = mode;
+    _store.themeMode = mode.name;
+    notifyListeners();
+  }
+
+  void setIntentions(String value) {
+    intentions = value.trim();
+    _store.intentions = intentions;
+    notifyListeners();
+  }
+
+  bool get onboardingSeen => _store.onboardingSeen;
+  void markOnboardingSeen() => _store.onboardingSeen = true;
+
+  bool get installHintDismissed => _store.installHintDismissed;
+  void dismissInstallHint() {
+    _store.installHintDismissed = true;
     notifyListeners();
   }
 
   void resetRosary() {
     activeBeadIndex = null;
     completedBeads.clear();
-    suggestedNextIndex = 0;
+    selectedGroup = todayGroup;
+    _saveProgress();
     notifyListeners();
+  }
+
+  void _saveProgress() {
+    _store.completedBeads = completedBeads;
+    _store.mysteryGroup = completedBeads.isEmpty ? null : selectedGroup.name;
   }
 }

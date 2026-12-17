@@ -1,6 +1,8 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+
 import '../../domain/rosary_models.dart';
 
 class RosaryCanvas extends StatelessWidget {
@@ -91,15 +93,18 @@ class _RosaryGeometry {
     positions[2] = map(135, 420); // 1ª Ave-Maria inicial
     positions[3] = map(135, 406); // 2ª Ave-Maria inicial
     positions[4] = map(135, 392); // 3ª Ave-Maria inicial
-    positions[5] = map(135, 374); // 1º Mistério (conta grande antes do entremeio)
+    positions[5] = map(
+      135,
+      374,
+    ); // 1º Mistério (conta grande antes do entremeio)
     positions[60] = map(135, 348); // Entremeio (Medalha)
 
     // Coroa no formato de coração assimétrico (curvas de Bézier cúbicas)
     final p0 = map(135, 348); // Base no entremeio
     final p1 = map(225, 198); // Curva externa direita
     final p2 = map(157, 106); // Reentrância superior direita do coração
-    final p3 = map(98, 21);   // Pico alto do arco esquerdo
-    final p4 = map(27, 149);  // Curva externa esquerda
+    final p3 = map(98, 21); // Pico alto do arco esquerdo
+    final p4 = map(27, 149); // Curva externa esquerda
 
     final c1a = map(182, 310);
     final c1b = map(230, 258);
@@ -146,8 +151,10 @@ class _RosaryGeometry {
     totalWeight += 2.3;
 
     for (int i = 0; i < 54; i++) {
-      final distance = ((weights[i] / totalWeight) * totalLen)
-          .clamp(0.0, totalLen);
+      final distance = ((weights[i] / totalWeight) * totalLen).clamp(
+        0.0,
+        totalLen,
+      );
       final tangent = metric.getTangentForOffset(distance);
       positions[6 + i] = tangent?.position ?? p0;
     }
@@ -226,7 +233,8 @@ class _RosaryPainter extends CustomPainter {
       } else if (node.type == BeadType.centerpiece) {
         _drawCenterpiece(canvas, center, s, isActive, isCompleted, isSuggested);
       } else {
-        final isBig = node.type == BeadType.ourFatherIntro ||
+        final isBig =
+            node.type == BeadType.ourFatherIntro ||
             node.type == BeadType.mysteryOurFather;
         _drawBead(
           canvas,

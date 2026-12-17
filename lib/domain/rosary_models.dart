@@ -86,7 +86,7 @@ class MysteryItem {
 class RosaryNode {
   final int index;
   final BeadType type;
-  final int? decade;       // 1 a 5 nas dezenas
+  final int? decade; // 1 a 5 nas dezenas
   final int? beadInDecade; // 1 a 3 (haste) ou 1 a 10 (dezenas)
 
   const RosaryNode({
@@ -99,8 +99,7 @@ class RosaryNode {
   bool get closesIntroHailMarys =>
       type == BeadType.hailMaryIntro && beadInDecade == 3;
 
-  bool get closesDecade =>
-      type == BeadType.hailMary && beadInDecade == 10;
+  bool get closesDecade => type == BeadType.hailMary && beadInDecade == 10;
 }
 
 class RosaryBuilder {
@@ -118,28 +117,30 @@ class RosaryBuilder {
     nodes.add(const RosaryNode(index: 1, type: BeadType.ourFatherIntro));
 
     for (int i = 1; i <= 3; i++) {
-      nodes.add(RosaryNode(
-        index: 1 + i,
-        type: BeadType.hailMaryIntro,
-        beadInDecade: i,
-      ));
+      nodes.add(
+        RosaryNode(index: 1 + i, type: BeadType.hailMaryIntro, beadInDecade: i),
+      );
     }
 
     int currentIndex = 5;
     for (int decade = 1; decade <= 5; decade++) {
-      nodes.add(RosaryNode(
-        index: currentIndex++,
-        type: BeadType.mysteryOurFather,
-        decade: decade,
-      ));
+      nodes.add(
+        RosaryNode(
+          index: currentIndex++,
+          type: BeadType.mysteryOurFather,
+          decade: decade,
+        ),
+      );
 
       for (int bead = 1; bead <= 10; bead++) {
-        nodes.add(RosaryNode(
-          index: currentIndex++,
-          type: BeadType.hailMary,
-          decade: decade,
-          beadInDecade: bead,
-        ));
+        nodes.add(
+          RosaryNode(
+            index: currentIndex++,
+            type: BeadType.hailMary,
+            decade: decade,
+            beadInDecade: bead,
+          ),
+        );
       }
     }
 

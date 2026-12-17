@@ -1,14 +1,35 @@
+import 'package:material_ui/material_ui.dart';
+
 import '../widgets/app_info_dialogs.dart';
-import 'package:flutter/material.dart';
+import '../widgets/install_hint.dart';
 import '../../data/prayer_repository.dart';
 import '../../domain/rosary_models.dart';
 import '../rosary_controller.dart';
 import 'rosary_screen.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   final RosaryController controller;
 
   const HomeScreen({super.key, required this.controller});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  RosaryController get controller => widget.controller;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!controller.onboardingSeen) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        if (!mounted) return;
+        controller.markOnboardingSeen();
+        await showHowToDialog(context);
+      });
+    }
+  }
 
   String _weekdayLabelPt(int weekday) {
     const names = [
@@ -95,7 +116,7 @@ class HomeScreen extends StatelessWidget {
                         ),
                     ],
                   ),
-                  if (controller.language == PrayerLanguage.la) ...[
+                  if (controller.language != PrayerLanguage.ptBr) ...[
                     const SizedBox(height: 2),
                     Text(
                       group.labelLa,
@@ -163,7 +184,7 @@ class HomeScreen extends StatelessWidget {
                                   item.titlePt,
                                   style: theme.textTheme.bodyLarge,
                                 ),
-                                if (controller.language == PrayerLanguage.la)
+                                if (controller.language != PrayerLanguage.ptBr)
                                   Text(
                                     item.titleLa,
                                     style: theme.textTheme.bodySmall?.copyWith(
@@ -215,7 +236,7 @@ class HomeScreen extends StatelessWidget {
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
-        final hasProgress = controller.completedBeads.isNotEmpty;
+        final hasProgress = controller.hasProgress;
 
         return Scaffold(
           body: Stack(
@@ -242,6 +263,14 @@ class HomeScreen extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
+                                if (!controller.installHintDismissed &&
+                                    shouldShowInstallHint())
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 16),
+                                    child: InstallHintCard(
+                                      onDismiss: controller.dismissInstallHint,
+                                    ),
+                                  ),
                                 // Cabeçalho da Tela Inicial
                                 Text(
                                   'SANTO TERÇO',
@@ -275,16 +304,22 @@ class HomeScreen extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 8),
                                 SegmentedButton<PrayerLanguage>(
+                                  showSelectedIcon: false,
                                   segments: const [
                                     ButtonSegment(
                                       value: PrayerLanguage.ptBr,
-                                      label: Text('Português (BR)'),
-                                      icon: Icon(Icons.translate),
+                                      label: Text('Português'),
+                                      tooltip: 'Orações em português do Brasil',
                                     ),
                                     ButtonSegment(
                                       value: PrayerLanguage.la,
                                       label: Text('Latim'),
-                                      icon: Icon(Icons.menu_book_outlined),
+                                      tooltip: 'Orações em latim',
+                                    ),
+                                    ButtonSegment(
+                                      value: PrayerLanguage.both,
+                                      label: Text('Latim + PT'),
+                                      tooltip: 'Latim com a tradução em português, para aprender',
                                     ),
                                   ],
                                   selected: {controller.language},
@@ -455,7 +490,9 @@ class HomeScreen extends StatelessWidget {
                                 onPressed: () => _openRosary(context),
                                 icon: const Icon(Icons.play_arrow_rounded),
                                 label: Text(
-                                  hasProgress
+                                  controller.isFinished
+                                      ? 'Terço concluído! Rever orações'
+                                      : hasProgress
                                       ? 'Continuar o Terço (${controller.completedBeads.length}/${controller.nodes.length})'
                                       : 'Rezar o Terço',
                                   style: const TextStyle(
@@ -469,7 +506,11 @@ class HomeScreen extends StatelessWidget {
                                 TextButton.icon(
                                   onPressed: () => _confirmReset(context),
                                   icon: const Icon(Icons.refresh, size: 18),
-                                  label: const Text('Reiniciar contagem'),
+                                  label: Text(
+                                    controller.isFinished
+                                        ? 'Rezar outro terço'
+                                        : 'Reiniciar contagem',
+                                  ),
                                 ),
                               ],
                             ],
@@ -493,13 +534,42 @@ class HomeScreen extends StatelessWidget {
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
                     onSelected: (value) {
-                      if (value == 'objetivo') {
-                        showObjectiveDialog(context);
-                      } else if (value == 'sobre') {
-                        showAboutAppDialog(context);
+                      switch (value) {
+                        case 'como':
+                          showHowToDialog(context);
+                        case 'intencoes':
+                          showIntentionsDialog(context, controller);
+                        case 'aparencia':
+                          showThemeDialog(context, controller);
+                        case 'objetivo':
+                          showObjectiveDialog(context);
+                        case 'sobre':
+                          showAboutAppDialog(context);
                       }
                     },
                     itemBuilder: (context) => const [
+                      PopupMenuItem<String>(
+                        value: 'como',
+                        child: ListTile(
+                          leading: Icon(Icons.help_outline),
+                          title: Text('Como rezar'),
+                        ),
+                      ),
+                      PopupMenuItem<String>(
+                        value: 'intencoes',
+                        child: ListTile(
+                          leading: Icon(Icons.edit_note),
+                          title: Text('Minhas intenções'),
+                        ),
+                      ),
+                      PopupMenuItem<String>(
+                        value: 'aparencia',
+                        child: ListTile(
+                          leading: Icon(Icons.dark_mode_outlined),
+                          title: Text('Aparência'),
+                        ),
+                      ),
+                      PopupMenuDivider(),
                       PopupMenuItem<String>(
                         value: 'objetivo',
                         child: Text('Objetivo'),

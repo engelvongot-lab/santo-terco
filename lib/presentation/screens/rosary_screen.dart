@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+
 import '../../data/prayer_repository.dart';
+import '../../domain/rosary_models.dart';
 import '../rosary_controller.dart';
 import '../widgets/prayer_panel.dart';
 import '../widgets/rosary_canvas.dart';
@@ -15,8 +17,6 @@ class RosaryScreen extends StatefulWidget {
 }
 
 class _RosaryScreenState extends State<RosaryScreen> {
-  double _prayerFontSize = 18.0;
-
   @override
   Widget build(BuildContext context) {
     final controller = widget.controller;
@@ -26,13 +26,21 @@ class _RosaryScreenState extends State<RosaryScreen> {
       listenable: controller,
       builder: (context, _) {
         final activeNode = controller.activeNode;
-        final prayerDisplay = activeNode != null
-            ? PrayerRepository.getPrayerForNode(
+        final bilingual = controller.language == PrayerLanguage.both;
+        PrayerDisplay? displayIn(PrayerLanguage lang) => activeNode == null
+            ? null
+            : PrayerRepository.getPrayerForNode(
                 node: activeNode,
                 group: controller.selectedGroup,
-                lang: controller.language,
-              )
-            : null;
+                lang: lang,
+                intentions: controller.intentions,
+              );
+        final prayerDisplay = displayIn(
+          bilingual ? PrayerLanguage.la : controller.language,
+        );
+        final translation = bilingual ? displayIn(PrayerLanguage.ptBr) : null;
+        final isReview =
+            activeNode != null && controller.isReviewing(activeNode.index);
 
         final shortGroup = controller.selectedGroup.labelPt.replaceFirst(
           'Mistérios ',
@@ -42,7 +50,12 @@ class _RosaryScreenState extends State<RosaryScreen> {
         return CallbackShortcuts(
           bindings: {
             const SingleActivator(LogicalKeyboardKey.enter): () {
-              if (controller.isReading) controller.confirmPrayer();
+              if (!controller.isReading) return;
+              if (controller.isReviewing(controller.activeBeadIndex!)) {
+                controller.closeWithoutCompleting();
+              } else {
+                controller.confirmPrayer();
+              }
             },
             const SingleActivator(LogicalKeyboardKey.escape): () {
               if (controller.isReading) {
@@ -87,7 +100,9 @@ class _RosaryScreenState extends State<RosaryScreen> {
                                 child: RosaryCanvas(
                                   nodes: controller.nodes,
                                   activeBeadIndex: controller.activeBeadIndex,
-                                  completedBeads: controller.completedBeads,
+                                  completedBeads: Set.unmodifiable(
+                                    controller.completedBeads,
+                                  ),
                                   suggestedNextIndex:
                                       controller.suggestedNextIndex,
                                   onBeadTap: controller.selectBead,
@@ -100,9 +115,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
                               top: 6,
                               left: 8,
                               child: Material(
-                                color: theme
-                                    .colorScheme
-                                    .surfaceContainerHighest
+                                color: theme.colorScheme.surfaceContainerHighest
                                     .withValues(alpha: 0.78),
                                 shape: const CircleBorder(),
                                 child: IconButton(
@@ -148,22 +161,16 @@ class _RosaryScreenState extends State<RosaryScreen> {
                             ? const SizedBox.shrink()
                             : PrayerPanel(
                                 display: prayerDisplay,
+                                translation: translation,
                                 language: controller.language,
-                                fontSize: _prayerFontSize,
-                                onConfirmOk: controller.confirmPrayer,
+                                isReview: isReview,
+                                fontSize: controller.fontSize,
+                                onConfirmOk: isReview
+                                    ? controller.closeWithoutCompleting
+                                    : controller.confirmPrayer,
                                 onClose: controller.closeWithoutCompleting,
-                                onIncreaseFont: () => setState(() {
-                                  _prayerFontSize = (_prayerFontSize + 2).clamp(
-                                    14.0,
-                                    30.0,
-                                  );
-                                }),
-                                onDecreaseFont: () => setState(() {
-                                  _prayerFontSize = (_prayerFontSize - 2).clamp(
-                                    14.0,
-                                    30.0,
-                                  );
-                                }),
+                                onIncreaseFont: controller.increaseFont,
+                                onDecreaseFont: controller.decreaseFont,
                               );
 
                         return TweenAnimationBuilder<double>(
@@ -186,10 +193,7 @@ class _RosaryScreenState extends State<RosaryScreen> {
 
                               return Row(
                                 children: [
-                                  SizedBox(
-                                    width: rosaryW,
-                                    child: rosaryWidget,
-                                  ),
+                                  SizedBox(width: rosaryW, child: rosaryWidget),
                                   if (progress > 0.01)
                                     SizedBox(
                                       width: readerW,
