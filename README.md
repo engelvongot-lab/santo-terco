@@ -49,7 +49,7 @@ flutter run -d windows        # ou -d chrome, ou um Android conectado
 1. Atualize `version:` no `pubspec.yaml` e `appVersion`/`revisionDate` em
    `lib/app_info.dart` (um teste confere se as versões batem).
 2. Faça commit e push na `main`: o site é atualizado sozinho.
-3. Crie a tag da versão, por exemplo `git tag v1.1.0 && git push --tags`:
+3. Crie a versão em Releases > Draft a new release, com a tag no formato `v1.2.0`:
    o GitHub gera o APK e o instalador do Windows e publica na página de Releases.
 
 A assinatura do Android está explicada em

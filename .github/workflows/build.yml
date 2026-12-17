@@ -2,14 +2,21 @@
 #  - a cada push na main: testes, versão web no GitHub Pages, APK e Windows
 #    como artefatos (para conferir);
 #  - a cada tag vX.Y.Z (ex.: v1.1.0): também cria uma Release com o APK,
-#    o instalador e o .zip do Windows, que a página de download aponta.
+#    o instalador e o .zip do Windows, que a página de download aponta;
+#  - em "Run workflow" com o campo versao preenchido: anexa os arquivos à
+#    Release dessa tag (útil se a tag foi criada pela tela de Releases).
 name: Build
 
 on:
   push:
     branches: [main]
-    tags: ['v*']
+    tags: ['v*', '[0-9]*']
   workflow_dispatch:
+    inputs:
+      versao:
+        description: 'Publicar Release para esta tag já existente (ex.: v1.1.0). Deixe vazio só para testar.'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -58,7 +65,7 @@ jobs:
 
   publicar-site:
     needs: web
-    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -136,7 +143,7 @@ jobs:
 
   release:
     needs: [android, windows]
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/') || inputs.versao != ''
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -154,6 +161,7 @@ jobs:
           fi
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ inputs.versao || github.ref_name }}
           files: |
             santo-terco.apk
             santo-terco-windows.zip
