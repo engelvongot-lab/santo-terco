@@ -4,9 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../platform/standalone.dart';
 
 import '../../data/reminder_service.dart';
+import '../../data/update_checker.dart';
 import '../widgets/app_info_dialogs.dart';
 import '../widgets/install_hint.dart';
 import '../widgets/streak_banner.dart';
+import '../widgets/update_dialog.dart';
 import '../../data/prayer_repository.dart';
 import '../../domain/rosary_models.dart';
 import '../rosary_controller.dart';
@@ -27,13 +29,21 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    if (!controller.onboardingSeen) {
-      WidgetsBinding.instance.addPostFrameCallback((_) async {
-        if (!mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      if (!controller.onboardingSeen) {
         controller.markOnboardingSeen();
         await showHowToDialog(context);
-      });
-    }
+      }
+      await _checkForUpdate();
+    });
+  }
+
+  /// Ao abrir o app (Android e Windows), avisa se há uma versão nova.
+  Future<void> _checkForUpdate() async {
+    final update = await UpdateChecker.check();
+    if (update == null || !mounted) return;
+    await showUpdateDialog(context, update);
   }
 
   String _weekdayLabelPt(int weekday) {
