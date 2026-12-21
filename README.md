@@ -52,6 +52,11 @@ flutter run -d windows        # ou -d chrome, ou um Android conectado
 3. Crie a versão em Releases > Draft a new release, com a tag no formato `v1.2.0`:
    o GitHub gera o APK e o instalador do Windows e publica na página de Releases.
 
+A partir da versão 1.2.0, quem usa o app no Android ou no Windows recebe um
+aviso ao abrir o app sempre que houver uma Release mais nova, com o botão
+"Baixar" que abre o arquivo certo. A versão web (e a do iPhone) não precisa de
+aviso: ela abre sempre a versão mais nova do site.
+
 A assinatura do Android está explicada em
 [docs/ASSINATURA_ANDROID.md](docs/ASSINATURA_ANDROID.md).
 

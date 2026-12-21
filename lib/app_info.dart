@@ -7,6 +7,6 @@ class AppInfo {
   static const String appName = 'Santo Terço';
   static const String developer = 'Kleber O Messias';
   static const String creationDate = '24/11/2026';
-  static const String appVersion = '1.1.0';
-  static const String revisionDate = '17/12/2026';
+  static const String appVersion = '1.2.0';
+  static const String revisionDate = '21/12/2026';
 }
