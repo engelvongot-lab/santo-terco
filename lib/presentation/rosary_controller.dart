@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart' show ThemeMode;
 
 import '../data/settings_store.dart';
+import '../domain/prayer_streak.dart';
 import '../domain/rosary_models.dart';
 
 class RosaryController extends ChangeNotifier {
@@ -12,6 +13,9 @@ class RosaryController extends ChangeNotifier {
   final SettingsStore _store;
   final List<RosaryNode> nodes = RosaryBuilder.buildNodes();
   final MysteryGroup todayGroup;
+
+  /// Relógio usado para a sequência de dias (trocável nos testes).
+  final DateTime Function() _clock;
 
   late MysteryGroup selectedGroup;
   PrayerLanguage language = PrayerLanguage.ptBr;
@@ -25,8 +29,12 @@ class RosaryController extends ChangeNotifier {
   int? activeBeadIndex; // null = terço em tamanho original
   final Set<int> completedBeads = {}; // contas confirmadas com "Ok"
 
-  RosaryController(this._store, {DateTime? now})
-    : todayGroup = MysteryGroup.forDate(now ?? DateTime.now()) {
+  /// Dias seguidos em que o terço foi rezado por completo.
+  PrayerStreak streak = PrayerStreak.empty;
+
+  RosaryController(this._store, {DateTime? now, DateTime Function()? clock})
+    : _clock = clock ?? DateTime.now,
+      todayGroup = MysteryGroup.forDate(now ?? (clock ?? DateTime.now)()) {
     selectedGroup = todayGroup;
     _restore();
   }
@@ -42,6 +50,7 @@ class RosaryController extends ChangeNotifier {
         ThemeMode.values.asNameMap()[_store.themeMode] ?? ThemeMode.system;
     intentions = _store.intentions;
     reminderTime = _store.reminderTime;
+    streak = _store.streak;
 
     final saved = _store.completedBeads
         .where((i) => i >= 0 && i < nodes.length)
@@ -59,6 +68,12 @@ class RosaryController extends ChangeNotifier {
   bool get isReading => activeBeadIndex != null;
   bool get hasProgress => completedBeads.isNotEmpty;
   bool get isFinished => completedBeads.length == nodes.length;
+
+  /// Dias seguidos que valem agora (zero se a sequência foi perdida).
+  int get streakDays => streak.currentCount(_clock());
+
+  /// O terço de hoje já foi rezado por completo?
+  bool get prayedToday => streak.prayedToday(_clock());
 
   RosaryNode? get activeNode =>
       activeBeadIndex != null ? nodes[activeBeadIndex!] : null;
@@ -88,9 +103,14 @@ class RosaryController extends ChangeNotifier {
 
   void confirmPrayer() {
     if (activeBeadIndex == null) return;
+    final wasFinished = isFinished;
     completedBeads.add(activeBeadIndex!);
     activeBeadIndex = null; // devolve o terço ao tamanho original
     _saveProgress();
+    if (!wasFinished && isFinished) {
+      streak = streak.registerCompletion(_clock());
+      _store.streak = streak;
+    }
     notifyListeners();
   }
 

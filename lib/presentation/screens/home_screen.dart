@@ -6,6 +6,7 @@ import '../../platform/standalone.dart';
 import '../../data/reminder_service.dart';
 import '../widgets/app_info_dialogs.dart';
 import '../widgets/install_hint.dart';
+import '../widgets/streak_banner.dart';
 import '../../data/prayer_repository.dart';
 import '../../domain/rosary_models.dart';
 import '../rosary_controller.dart';
@@ -275,6 +276,19 @@ class _HomeScreenState extends State<HomeScreen> {
                                       onDismiss: controller.dismissInstallHint,
                                     ),
                                   ),
+                                // Dias seguidos rezando o terço
+                                // (o espaço em cima deixa livre o botão do menu)
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                    top: 28,
+                                    bottom: 16,
+                                  ),
+                                  child: StreakBanner(
+                                    days: controller.streakDays,
+                                    prayedToday: controller.prayedToday,
+                                    best: controller.streak.best,
+                                  ),
+                                ),
                                 // Cabeçalho da Tela Inicial
                                 Text(
                                   'SANTO TERÇO',
@@ -513,7 +527,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   label: Text(
                                     controller.isFinished
                                         ? 'Rezar outro terço'
-                                        : 'Reiniciar contagem',
+                                        : 'Recomeçar este terço',
                                   ),
                                 ),
                               ],

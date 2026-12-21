@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:santo_terco/app_info.dart';
 import 'package:santo_terco/data/prayer_repository.dart';
 import 'package:santo_terco/data/settings_store.dart';
+import 'package:santo_terco/domain/prayer_streak.dart';
 import 'package:santo_terco/domain/rosary_models.dart';
 import 'package:santo_terco/main.dart';
 import 'package:santo_terco/presentation/rosary_controller.dart';
@@ -150,6 +151,71 @@ void main() {
     });
   });
 
+  group('Dias seguidos', () {
+    DateTime day(int d, [int h = 10]) => DateTime(2026, 12, d, h);
+
+    test('conta dias seguidos e ignora o segundo terço do mesmo dia', () {
+      var s = PrayerStreak.empty;
+      expect(s.currentCount(day(20)), 0);
+      s = s.registerCompletion(day(20, 23));
+      expect(s.currentCount(day(20)), 1);
+      s = s.registerCompletion(day(20, 23));
+      expect(s.count, 1);
+      s = s.registerCompletion(day(21, 6));
+      expect(s.currentCount(day(21)), 2);
+      expect(s.prayedToday(day(21)), isTrue);
+      // No dia seguinte, ainda vale até o fim do dia.
+      expect(s.currentCount(day(22)), 2);
+      expect(s.prayedToday(day(22)), isFalse);
+    });
+
+    test('perder um dia reinicia a contagem e guarda o recorde', () {
+      var s = PrayerStreak.empty
+          .registerCompletion(day(18))
+          .registerCompletion(day(19))
+          .registerCompletion(day(20));
+      expect(s.currentCount(day(20)), 3);
+      expect(s.currentCount(day(22)), 0);
+      s = s.registerCompletion(day(22));
+      expect(s.count, 1);
+      expect(s.best, 3);
+    });
+
+    test('virada de mês conta como dia seguido', () {
+      final s = PrayerStreak.empty
+          .registerCompletion(DateTime(2026, 11, 30, 22))
+          .registerCompletion(DateTime(2026, 12, 1, 7));
+      expect(s.count, 2);
+    });
+
+    test('concluir o terço registra o dia e fica salvo', () async {
+      var now = day(20);
+      SharedPreferences.setMockInitialValues({});
+      final c = RosaryController(await SettingsStore.load(), clock: () => now);
+      for (var i = 0; i < c.nodes.length; i++) {
+        expect(c.streakDays, 0);
+        c.selectBead(i);
+        c.confirmPrayer();
+      }
+      expect(c.isFinished, isTrue);
+      expect(c.streakDays, 1);
+      expect(c.prayedToday, isTrue);
+
+      // Reler uma conta do terço já concluído não conta de novo.
+      now = day(21);
+      c.selectBead(0);
+      c.confirmPrayer();
+      expect(c.prayedToday, isFalse);
+
+      final prefs = await SharedPreferences.getInstance();
+      final reopened = RosaryController(SettingsStore(prefs), clock: () => now);
+      expect(reopened.streakDays, 1);
+      now = day(23);
+      expect(reopened.streakDays, 0);
+      expect(reopened.streak.best, 1);
+    });
+  });
+
   test('versão da janela Sobre é a mesma do pubspec.yaml', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     final version = RegExp(
@@ -170,6 +236,24 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('SANTO TERÇO'), findsOneWidget);
     expect(find.text('Rezar o Terço'), findsOneWidget);
+    expect(find.text('Dias seguidos: 0'), findsOneWidget);
+  });
+
+  testWidgets('tela inicial mostra os dias seguidos', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'onboarding_seen': true,
+      'streak_count': 5,
+      'streak_last_day': '2026-12-20',
+      'streak_best': 7,
+    });
+    final c = RosaryController(
+      await SettingsStore.load(),
+      clock: () => DateTime(2026, 12, 21, 9),
+    );
+    await tester.pumpWidget(SantoTercoApp(controller: c));
+    await tester.pumpAndSettle();
+    expect(find.text('5 dias seguidos'), findsOneWidget);
+    expect(find.text('Seu recorde: 7 dias seguidos'), findsOneWidget);
   });
 
   testWidgets('modo bilíngue mostra latim e português juntos', (tester) async {
