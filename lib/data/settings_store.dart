@@ -1,5 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../domain/prayer_streak.dart';
+
 /// Guarda no aparelho as preferências e o progresso do terço, para que nada
 /// se perca quando o app é fechado (no Android, Windows e navegador).
 class SettingsStore {
@@ -12,6 +14,9 @@ class SettingsStore {
   static const _kOnboardingSeen = 'onboarding_seen';
   static const _kInstallHintDismissed = 'install_hint_dismissed';
   static const _kReminder = 'reminder_time'; // "HH:MM" ou ausente
+  static const _kStreakCount = 'streak_count';
+  static const _kStreakLastDay = 'streak_last_day'; // "AAAA-MM-DD"
+  static const _kStreakBest = 'streak_best';
 
   final SharedPreferences _prefs;
 
@@ -61,6 +66,29 @@ class SettingsStore {
 
   String? get reminderTime => _prefs.getString(_kReminder);
   set reminderTime(String? value) => _setString(_kReminder, value);
+
+  PrayerStreak get streak {
+    final last = DateTime.tryParse(_prefs.getString(_kStreakLastDay) ?? '');
+    return PrayerStreak(
+      count: _prefs.getInt(_kStreakCount) ?? 0,
+      lastDay: last == null ? null : PrayerStreak.dayOf(last),
+      best: _prefs.getInt(_kStreakBest) ?? 0,
+    );
+  }
+
+  set streak(PrayerStreak value) {
+    final last = value.lastDay;
+    _prefs.setInt(_kStreakCount, value.count);
+    _prefs.setInt(_kStreakBest, value.best);
+    _setString(
+      _kStreakLastDay,
+      last == null
+          ? null
+          : '${last.year.toString().padLeft(4, '0')}-'
+                '${last.month.toString().padLeft(2, '0')}-'
+                '${last.day.toString().padLeft(2, '0')}',
+    );
+  }
 
   void _setString(String key, String? value) {
     if (value == null || value.isEmpty) {
